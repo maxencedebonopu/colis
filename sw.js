@@ -1,5 +1,5 @@
 /* Hors ligne : tout est gardé sur l'appareil. En ligne, la page est d'abord demandée au site (3 s au plus) pour recevoir les mises à jour. */
-const C="village-921a0c0c7c",F=["./", "app.webmanifest", "jersey.woff2", "patrick.woff2", "icone-180.png", "icone-192.png", "icone-512.png", "icone-masque.png"];
+const C="village-dfbd5a12e6",F=["./", "app.webmanifest", "jersey.woff2", "patrick.woff2", "icone-180.png", "icone-192.png", "icone-512.png", "icone-masque.png"];
 addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:"reload"})))).then(()=>skipWaiting())));
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("village-")&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin||r.cache==="no-store"&&r.mode!=="navigate")return;
